@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cerita di Balik 4 Tahun Bersamamu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { display: ['Georgia', 'serif'], body: ['ui-sans-serif', 'system-ui', 'sans-serif'] },
+            colors: { ink: '#16100f', wine: '#7b2131', blush: '#f7e6e2', cream: '#fffaf5' },
+            boxShadow: { glow: '0 25px 80px rgba(96, 24, 38, .24)' }
+          }
+        }
+      }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      body { background: #fffaf5; }
+      .grain { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E"); }
+      .photo-card:hover img { transform: scale(1.06); }
+      .photo-card:hover .card-copy { transform: translateY(0); }
+      .heart-pop { position: fixed; bottom: -3rem; z-index: 60; animation: float-heart 3.8s ease-in forwards; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(91, 19, 40, .25)); }
+      @keyframes float-heart { 0% { transform: translate3d(0, 0, 0) scale(.5) rotate(0deg); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate3d(var(--drift), -115vh, 0) scale(1.45) rotate(26deg); opacity: 0; } }
+      .envelope { position: relative; width: min(18rem, 78vw); height: 12rem; perspective: 900px; cursor: pointer; filter: drop-shadow(0 25px 30px rgba(43, 8, 15, .22)); }
+      .envelope-back, .envelope-front, .envelope-flap { position: absolute; inset: 0; border-radius: 12px; }
+      .envelope-back { background: #f3b5b7; }
+      .envelope-letter { position: absolute; z-index: 1; left: 7%; bottom: 5%; width: 86%; height: 78%; border-radius: 8px; background: #fffaf5; padding: 1.25rem; text-align: center; color: #7b2131; transition: transform .8s ease .05s; }
+      .envelope-front { z-index: 3; background: linear-gradient(145deg, #e58f96 50%, transparent 50%), linear-gradient(35deg, #f8c4c2 50%, transparent 50%), #edabb0; clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%); }
+      .envelope-flap { z-index: 4; transform-origin: top; background: #f7c0c1; clip-path: polygon(0 0, 100% 0, 50% 53%); transition: transform .8s ease; }
+      .envelope.open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+      .envelope.open .envelope-letter { transform: translateY(-5.2rem); }
+    </style>
+  </head>
+  <body class="font-body text-ink">
+    <div id="welcome" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#2a1218] px-6 text-center text-cream transition duration-700">
+      <p class="mb-4 text-xs font-bold tracking-[.3em] text-rose-200">ADA PESAN KECIL UNTUKMU</p>
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Buka amplop">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter"><p class="mt-3 font-display text-2xl italic">Untuk Wardani ♥</p><p class="mt-2 text-xs tracking-widest">DARI AKU</p></div>
+        <div class="envelope-front"></div><div class="envelope-flap"></div>
+      </div>
+      <p id="open-text" class="mt-8 text-sm tracking-[.16em] text-rose-100 animate-pulse">TEKAN UNTUK MEMBUKANYA</p>
+    </div>
+    <audio id="love-song" preload="auto" loop><source src="assets/lagu-kita.mpeg" type="audio/mpeg" /></audio>
+    <main>
+      <section class="relative min-h-screen overflow-hidden bg-[#211516] text-cream">
+        <img src="assets/hati-kita.jpg" alt="Wardani dan pasangan membentuk hati" class="absolute inset-0 h-full w-full object-cover object-[52%_center] opacity-65" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#120b0c]/95 via-[#241216]/70 to-[#241216]/20"></div>
+        <div class="grain pointer-events-none absolute inset-0 opacity-20"></div>
+        <nav class="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-7 lg:px-8">
+          <a href="#home" class="font-display text-xl italic tracking-wide">w.</a>
+          <a href="#cerita" class="rounded-full border border-white/35 px-4 py-2 text-xs tracking-[.16em] transition hover:bg-white hover:text-wine">LIHAT CERITA</a>
+        </nav>
+        <div id="home" class="relative mx-auto flex min-h-[calc(100vh-88px)] max-w-6xl items-end px-6 pb-16 pt-20 lg:px-8 lg:pb-24">
+          <div class="max-w-3xl">
+            <p class="mb-5 text-xs font-semibold tracking-[.32em] text-rose-200">UNTUK WARDANI — SEBUAH ARSIP KECIL</p>
+            <h1 class="font-display text-5xl leading-[.9] tracking-tight sm:text-7xl lg:text-8xl">Cerita di Balik<br /><span class="text-rose-300">4 Tahun Bersamamu.</span></h1>
+            <p class="mt-7 max-w-md text-base leading-7 text-rose-50/85 sm:text-lg">Dari setiap senyum sederhana sampai momen yang tak ingin dilupakan—ini adalah cerita kita yang tumbuh selama empat tahun.</p>
+            <div class="mt-9 flex items-center gap-4">
+              <a href="#cerita" class="rounded-full bg-rose-200 px-6 py-3 text-sm font-bold text-wine transition hover:bg-white">Mulai dari sini</a>
+              <span class="text-xs tracking-widest text-rose-100/70">♥ OUR LITTLE ARCHIVE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-cream px-6 py-20 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-xs font-bold tracking-[.26em] text-wine">CERITA KITA</p>
+          <h2 class="mt-5 font-display text-4xl leading-tight sm:text-5xl">Empat tahun yang sederhana, tapi selalu berharga.</h2>
+          <div class="mx-auto mt-8 max-w-2xl space-y-5 text-base leading-8 text-ink/70 sm:text-lg">
+            <p>Awalnya mungkin hanya obrolan biasa, senyum kecil, dan waktu yang kita lewati tanpa banyak rencana. Tapi pelan-pelan, semua hal sederhana itu berubah menjadi kenangan yang ingin selalu disimpan.</p>
+            <p>Selama empat tahun, kita belajar bahwa bahagia tidak harus selalu datang dari hal besar. Kadang cukup dengan duduk berdua, saling mengganggu, atau melihat kamu tersenyum di sampingku.</p>
+            <p>Terima kasih sudah menjadi bagian dari cerita ini, Wardani. Semoga apa pun yang akan datang, kita tetap punya alasan untuk saling memilih.</p>
+          </div>
+          <p class="mt-9 font-display text-2xl italic text-wine">Dan ini baru sebagian kecil dari cerita kita. ♥</p>
+        </div>
+      </section>
+
+      <section id="cerita" class="mx-auto max-w-6xl px-6 py-24 lg:px-8">
+        <div class="grid gap-10 border-b border-wine/15 pb-16 md:grid-cols-[1fr_1.5fr] md:items-end">
+          <div><p class="text-xs font-bold tracking-[.26em] text-wine">01 — KUMPULAN MOMEN</p></div>
+          <div><h2 class="font-display text-4xl leading-tight sm:text-5xl">Untuk semua hari yang terasa lebih hangat karena ada kamu.</h2></div>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Kita & Sebuah Hati" data-story="Di tengah ramai, kita tetap punya cara sendiri untuk bilang: aku ada di sini, sama kamu." data-image="assets/hati-kita.jpg">
+            <img src="assets/hati-kita.jpg" alt="Membentuk hati bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">MEI 2026</p><h3 class="mt-2 font-display text-3xl text-white">Kita & Sebuah Hati</h3><p class="mt-2 text-sm leading-6 text-white/80">Satu bentuk kecil, untuk rasa yang besar.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Tempat Bersandar" data-story="Tidak harus selalu ada kata-kata. Kadang cukup bersandar, dan semuanya terasa baik-baik saja." data-image="assets/bersandar.jpg">
+            <img src="assets/bersandar.jpg" alt="Momen bersandar bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">MEI 2026</p><h3 class="mt-2 font-display text-3xl text-white">Tempat Bersandar</h3><p class="mt-2 text-sm leading-6 text-white/80">Rumah bisa sesederhana bahu seseorang.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Versi Paling Lucu" data-story="Senyum paling lepas biasanya lahir dari hal kecil yang tidak direncanakan." data-image="assets/pose-lucu.jpg">
+            <img src="assets/pose-lucu.jpg" alt="Pose lucu berdua" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">MEI 2026</p><h3 class="mt-2 font-display text-3xl text-white">Versi Paling Lucu</h3><p class="mt-2 text-sm leading-6 text-white/80">Kita, tanpa perlu jaim sedikit pun.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Jangan Lepas" data-story="Tangannya kecil, tapi cukup kuat untuk membuat hari yang berat terasa ringan." data-image="assets/pipi-kesayangan.jpg">
+            <img src="assets/pipi-kesayangan.jpg" alt="Momen manis bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">MEI 2026</p><h3 class="mt-2 font-display text-3xl text-white">Jangan Lepas</h3><p class="mt-2 text-sm leading-6 text-white/80">Yang sederhana, tapi paling aku jaga.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Senyum Hari Ini" data-story="Kalau ada daftar hal yang paling aku syukuri hari ini, senyum kamu pasti ada di urutan pertama." data-image="assets/senyum-hari-ini.jpg">
+            <img src="assets/senyum-hari-ini.jpg" alt="Senyum bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">MEI 2026</p><h3 class="mt-2 font-display text-3xl text-white">Senyum Hari Ini</h3><p class="mt-2 text-sm leading-6 text-white/80">Sederhana, tapi bikin candu.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Awal yang Manis" data-story="Sebelum semua cerita panjang ini, ada kita yang masih malu-malu tapi sudah tahu ingin dekat." data-image="assets/seragam-pertama.jpg">
+            <img src="assets/seragam-pertama.jpg" alt="Momen berseragam" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">KENANGAN AWAL</p><h3 class="mt-2 font-display text-3xl text-white">Awal yang Manis</h3><p class="mt-2 text-sm leading-6 text-white/80">Foto lama, rasa yang tetap sama.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Dekat Itu Nyaman" data-story="Di foto ini mungkin kita cuma berdiri biasa. Tapi buatku, dekat dengan kamu selalu terasa istimewa." data-image="assets/pelukan-hangat.jpg">
+            <img src="assets/pelukan-hangat.jpg" alt="Berdiri dekat bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">KENANGAN AWAL</p><h3 class="mt-2 font-display text-3xl text-white">Dekat Itu Nyaman</h3><p class="mt-2 text-sm leading-6 text-white/80">Di sebelahmu selalu cukup.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Sore yang Pelan" data-story="Tidak ada yang mewah, hanya duduk berdua dan membiarkan waktu berjalan sedikit lebih pelan." data-image="assets/sore-berdua.jpg">
+            <img src="assets/sore-berdua.jpg" alt="Foto santai bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">AGUSTUS 2026</p><h3 class="mt-2 font-display text-3xl text-white">Sore yang Pelan</h3><p class="mt-2 text-sm leading-6 text-white/80">Momen kecil yang ingin diulang.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Salam dari Kita" data-story="Kita punya banyak rencana, tapi foto ini mengingatkan: menikmati hari ini juga sudah lebih dari cukup." data-image="assets/salam-dari-kita.jpg">
+            <img src="assets/salam-dari-kita.jpg" alt="Berpose bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">AGUSTUS 2026</p><h3 class="mt-2 font-display text-3xl text-white">Salam dari Kita</h3><p class="mt-2 text-sm leading-6 text-white/80">Dua orang, satu tim kecil.</p></div>
+          </article>
+          <article class="photo-card group relative min-h-[30rem] cursor-pointer overflow-hidden rounded-[2rem] bg-wine shadow-glow" data-title="Bahagia Sederhana" data-story="Aku suka versi kita yang begini—tanpa dibuat-buat, cukup senyum dan saling ada." data-image="assets/bahagia-sederhana.jpg">
+            <img src="assets/bahagia-sederhana.jpg" alt="Senyum sederhana bersama" class="absolute inset-0 h-full w-full object-cover transition duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent"></div><div class="card-copy absolute inset-x-0 bottom-0 translate-y-1 p-7 transition duration-300"><p class="text-xs tracking-[.2em] text-rose-200">AGUSTUS 2026</p><h3 class="mt-2 font-display text-3xl text-white">Bahagia Sederhana</h3><p class="mt-2 text-sm leading-6 text-white/80">Kamu tersenyum, dunia ikut tenang.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bg-blush px-6 py-24 lg:px-8"><div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center"><img src="assets/momen-wisuda.jpg" alt="Momen spesial bersama Wardani" class="h-[35rem] w-full rounded-[2rem] object-cover shadow-glow" /><div class="md:px-8"><p class="text-xs font-bold tracking-[.26em] text-wine">CATATAN UNTUKMU</p><h2 class="mt-5 font-display text-5xl leading-none">Selalu pilih kamu.</h2><p class="mt-7 max-w-md leading-8 text-ink/75">Terima kasih sudah jadi bagian dari hari-hari yang ingin aku simpan. Semoga halaman ini bisa jadi pengingat kecil: kamu sangat berarti, Wardani.</p><p class="mt-8 font-display text-2xl italic text-wine">— dari aku, untuk kamu ♥</p><button id="love-button" class="mt-8 rounded-full bg-wine px-6 py-4 text-sm font-bold tracking-wide text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#591421] focus:outline-none focus:ring-4 focus:ring-wine/25">Tekan kalau sama-sama sayang ♥</button></div></div></section>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#160c0e]/90 p-5"><button id="close" class="absolute right-6 top-5 text-3xl text-white" aria-label="Tutup">×</button><div class="grid max-h-[90vh] w-full max-w-4xl overflow-auto rounded-3xl bg-cream md:grid-cols-2"><img id="modal-image" src="" alt="" class="h-80 w-full object-cover md:h-full" /><div class="flex flex-col justify-center p-8 md:p-12"><p class="text-xs font-bold tracking-[.25em] text-wine">SEBUAH MOMEN</p><h2 id="modal-title" class="mt-4 font-display text-4xl"></h2><p id="modal-story" class="mt-5 leading-8 text-ink/70"></p></div></div></div>
+    <div id="heart-rain" aria-hidden="true"></div>
+    <script>
+      const modal = document.getElementById('modal');
+      document.querySelectorAll('.photo-card').forEach(card => card.addEventListener('click', () => { document.getElementById('modal-image').src = card.dataset.image; document.getElementById('modal-image').alt = card.dataset.title; document.getElementById('modal-title').textContent = card.dataset.title; document.getElementById('modal-story').textContent = card.dataset.story; modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; }));
+      const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; };
+      document.getElementById('close').addEventListener('click', close); modal.addEventListener('click', e => { if (e.target === modal) close(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      document.getElementById('love-button').addEventListener('click', () => {
+        const rain = document.getElementById('heart-rain');
+        ['💗', '💕', '💖', '❤️', '💘'].forEach((heart, index) => {
+          for (let count = 0; count < 7; count++) {
+            const item = document.createElement('span');
+            item.className = 'heart-pop'; item.textContent = heart;
+            item.style.left = `${5 + Math.random() * 90}vw`; item.style.fontSize = `${22 + Math.random() * 24}px`;
+            item.style.setProperty('--drift', `${-140 + Math.random() * 280}px`); item.style.animationDelay = `${(index * 7 + count * 5) * 0.03}s`;
+            rain.appendChild(item); setTimeout(() => item.remove(), 4300);
+          }
+        });
+      });
+      const envelope = document.getElementById('envelope');
+      const welcome = document.getElementById('welcome');
+      const song = document.getElementById('love-song');
+      let opened = false;
+      const openLetter = () => {
+        if (opened) return;
+        opened = true;
+        envelope.classList.add('open');
+        document.getElementById('open-text').textContent = 'Untuk cerita kita yang selalu istimewa ♥';
+        song.volume = 0;
+        song.play().catch(() => {});
+        setTimeout(() => {
+          const fade = setInterval(() => { song.volume = Math.min(1, song.volume + .1); if (song.volume >= 1) clearInterval(fade); }, 80);
+        }, 850);
+        setTimeout(() => { welcome.classList.add('opacity-0', 'pointer-events-none'); }, 1450);
+        setTimeout(() => welcome.remove(), 2200);
+      };
+      envelope.addEventListener('click', openLetter);
+      envelope.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') openLetter(); });
+    </script>
+  </body>
+</html>
